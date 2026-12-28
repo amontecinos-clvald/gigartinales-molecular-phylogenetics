@@ -1,0 +1,32 @@
+# Module 07: COI haplotype characterization
+# Author: Alejandro Montecinos, PhD
+analyze_coi_haplotypes <- function(input_file='outputs/04_alignment_rooted/coi_trimmed_95.fasta', metadata_file='outputs/02_metadata/mazzaella_coi_metadata.csv', output_dir='outputs/07_haplotypes', outgroup='MN184515') {
+  dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)
+  x <- Biostrings::readDNAStringSet(input_file)
+  stopifnot(outgroup %in% names(x), !anyDuplicated(names(x)), length(unique(Biostrings::width(x)))==1L)
+  x <- x[names(x)!=outgroup]
+  meta <- read.csv(metadata_file, stringsAsFactors=FALSE)
+  ids <- sub('\\.[0-9]+$', '', names(x))
+  idx <- match(ids, meta$accession)
+  stopifnot(!anyNA(idx))
+  s <- toupper(as.character(x))
+  complete <- grepl('^[ACGT]+$', s)
+  stopifnot(any(complete))
+  unique_seq <- unique(s[complete])
+  hap <- rep(NA_character_, length(s))
+  hap[complete] <- sprintf('H%03d', match(s[complete], unique_seq))
+  assignment <- data.frame(accession=ids, taxon=meta$organism[idx], complete=complete, haplotype=hap)
+  write.csv(assignment, file.path(output_dir,'haplotype_assignments.csv'), row.names=FALSE, na='')
+  freq <- as.data.frame(table(hap), stringsAsFactors=FALSE)
+  names(freq) <- c('haplotype','frequency')
+  write.csv(freq, file.path(output_dir,'haplotype_frequencies.csv'), row.names=FALSE)
+  h <- Biostrings::DNAStringSet(unique_seq)
+  names(h) <- sprintf('H%03d', seq_along(h))
+  Biostrings::writeXStringSet(h, file.path(output_dir,'unique_haplotypes.fasta'))
+  mat <- as.matrix(x[complete])
+  variable <- sum(apply(mat,2,function(z) length(unique(z))>1L))
+  audit <- data.frame(metric=c('Ingroup sequences','Alignment sites','Complete sequences','Excluded incomplete sequences','Unique complete haplotypes','Variable sites in complete subset'),value=c(length(x),unique(Biostrings::width(x)),sum(complete),sum(!complete),length(h),variable))
+  write.csv(audit,file.path(output_dir,'haplotype_summary.csv'),row.names=FALSE)
+  print(audit,row.names=FALSE)
+  invisible(assignment)
+}

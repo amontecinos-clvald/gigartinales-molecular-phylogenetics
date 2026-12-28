@@ -1,0 +1,8 @@
+"metric","value"
+"Input sequences",625
+"Aligned sequences",625
+"Alignment length",1600
+"Sites with coverage >= 50%",664
+"Sites with coverage >= 80%",573
+"Sites with coverage >= 90%",573
+"Sites with coverage >= 95%",573

@@ -1,0 +1,64 @@
+LOCUS       MN184515                 664 bp    DNA     linear   PLN 14-OCT-2020
+DEFINITION  Phyllophora crispa voucher GWS040605 cytochrome oxidase subunit 1
+            (COI) gene, partial cds; mitochondrial.
+ACCESSION   MN184515
+VERSION     MN184515.1
+KEYWORDS    BARCODE.
+SOURCE      mitochondrion Phyllophora crispa
+  ORGANISM  Phyllophora crispa
+            Eukaryota; Rhodophyta; Florideophyceae; Rhodymeniophycidae;
+            Gigartinales; Phyllophoraceae; Phyllophora.
+REFERENCE   1  (bases 1 to 664)
+  AUTHORS   Bringloe,T.T., Sjotun,K. and Saunders,G.W.
+  TITLE     A DNA barcode survey of marine macroalgae from Bergen (Norway)
+  JOURNAL   Mar Biol Res 15 (10), 580-589 (2019)
+  REMARK    DOI: 10.1080/17451000.2019.1699659
+REFERENCE   2  (bases 1 to 664)
+  AUTHORS   Bringloe,T., Sjotun,K. and Saunders,G.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-JUL-2019) School of BioSciences, University of
+            Melbourne, University of Melbourne, Melbourne, VIC 3010, Australia
+FEATURES             Location/Qualifiers
+     source          1..664
+                     /organism="Phyllophora crispa"
+                     /organelle="mitochondrion"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="GWS040605"
+                     /db_xref="BOLD:ABMMC22219-16.COI-5P"
+                     /db_xref="taxon:29239"
+                     /geo_loc_name="Norway: Kleppesjoen"
+                     /lat_lon="60.1847 N 5.1494 E"
+                     /collection_date="09-Jun-2016"
+                     /collected_by="G.W. Saunders & T. Bringloe"
+                     /identified_by="Gary Saunders"
+                     /PCR_primers="fwd_seq: tcaacaaaycayaaagatatygg, rev_seq:
+                     acttctggrtg<i>ccraaraayca"
+     gene            <1..>664
+                     /gene="COI"
+     CDS             <1..>664
+                     /gene="COI"
+                     /codon_start=2
+                     /transl_table=4
+                     /product="cytochrome oxidase subunit 1"
+                     /protein_id="QOJ46582.1"
+                     /translation="SLYLIFGAFSGVLGGCMSMLIRMELTQPNNHLLLGNHQVYNVLI
+                     TAHAFLMIFFMVMPVMIGGFGNWLVPIMIGSPDMAFPRLNNISFWLLPPSLCLLLISA
+                     IVEVGAGTGWTVYPPLSSIQSHSGAAVDLAIFSLHLSGASSILGAVNFISTILNMRSP
+                     GQSMYRIPLFVWSILVTAFLLLLAVPVLAGAITMLLTDRNFNTSFFDPAGGGDPVLYQ
+                     HLF"
+ORIGIN      
+        1 tagtctttac ttaatttttg gtgctttttc aggtgttttg ggtggatgta tgtcaatgtt
+       61 aattcgtatg gagttgactc aaccaaataa ccatttactt ttaggaaacc accaagttta
+      121 caatgttctt ataactgcgc atgcatttct tatgattttt tttatggtta tgcccgtaat
+      181 gattggaggt tttggtaatt gattggttcc cataatgatt ggtagtccag atatggcgtt
+      241 tccgcgacta aataatatct cattttgatt acttcctcca tcactttgtt tattattaat
+      301 ttcagcaatt gtagaagtag gtgctggtac tgggtgaact gtttacccac cccttagttc
+      361 aattcaaagt cactcgggtg ctgctgtaga tttagctatt tttagtcttc atttatcagg
+      421 agcttcttca attttaggtg ctgtaaattt tatttcaact attttaaata tgcgtagtcc
+      481 tgggcaaagt atgtatagaa ttcctttatt cgtttggtct atacttgtaa ctgcattttt
+      541 acttttatta gcagtacctg tattagcagg cgccattaca atgcttttaa ctgatcgtaa
+      601 ttttaacact tcattttttg atcctgcagg tggaggagat ccagtgttgt atcagcattt
+      661 attt
+//
+
+
